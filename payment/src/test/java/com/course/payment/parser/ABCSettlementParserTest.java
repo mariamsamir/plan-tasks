@@ -15,10 +15,10 @@ class ABCSettlementParserTest {
     void willReturnSettlementList() {
         // Given
         String settlementsData = """
-                                    2025022387.23//259863214863
+                                    2025022387,23//259863214863
                                     202607291458//987456632158
-                                    20260120563.63982//1125976648854
-                                    20260422984265856.3695125541//1566595559658
+                                    20260120563,63982//1125976648854
+                                    20260422984265856,3695125541//1566595559658
                                  """;
         // Then
         List<Settlement> settlements = parser.parse(settlementsData).toList();
@@ -32,7 +32,7 @@ class ABCSettlementParserTest {
     void willParerSettlementData() {
         // Given
         String settlementsData = """
-                                    20260422984265856.3695125541//1566595559658
+                                    20260422984265856,3695125541//1566595559658
                                  """;
         // Then
         Settlement settlement = parser.parse(settlementsData).toList().getFirst();
@@ -46,7 +46,7 @@ class ABCSettlementParserTest {
     void willThrowInvalidSettlementDataWithWrongData() {
         // Given
         String settlementsData = """
-                                    2060422984265856.3695125541//1566595559658
+                                    2060422984265856,3695125541//1566595559658
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(
@@ -60,7 +60,7 @@ class ABCSettlementParserTest {
     void willThrowInvalidSettlementDataWithWrongAmount() {
         // Given
         String settlementsData = """
-                                    2060422984265dd.3695125541//1566595559658
+                                    2060422984265dd,3695125541//1566595559658
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(
@@ -74,7 +74,7 @@ class ABCSettlementParserTest {
     void willThrowInvalidSettlementDataWithWrongDataLength() {
         // Given
         String settlementsData = """
-                                    2060422984265dd.3695125541//1566595559658//efwefwef
+                                    2060422984265dd,3695125541//1566595559658//efwefwef
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(
@@ -88,7 +88,7 @@ class ABCSettlementParserTest {
     void willThrowInvalidSettlementDataWithNoReference() {
         // Given
         String settlementsData = """
-                                    2060422984265.3695125541
+                                    2060422984265,3695125541
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(

@@ -16,10 +16,10 @@ class ACMSettlementParserTest {
     void willReturnSettlementList() {
         // Given
         String settlementsData = """
-                                    20260423#65.82#1162685631187
+                                    20260423#65,82#1162685631187
                                     20260729#1458#987456632158
-                                    20260120#563.63982#1125976648854
-                                    20260422#984265856.3695125541#1566595559658
+                                    20260120#563,63982#1125976648854
+                                    20260422#984265856,3695125541#1566595559658
                                  """;
         // Then
         List<Settlement> settlements = parser.parse(settlementsData).toList();
@@ -33,7 +33,7 @@ class ACMSettlementParserTest {
     void willParerSettlementData() {
         // Given
         String settlementsData = """
-                                    20260422#984265856.3695125541#1566595559658
+                                    20260422#984265856,3695125541#1566595559658
                                  """;
         // Then
         Settlement settlement = parser.parse(settlementsData).toList().getFirst();
@@ -47,7 +47,7 @@ class ACMSettlementParserTest {
     void willThrowInvalidSettlementDataWithWrongData() {
         // Given
         String settlementsData = """
-                                    2060422#984265856.3695125541#1566595559658
+                                    2060422#984265856,3695125541#1566595559658
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(
@@ -61,7 +61,7 @@ class ACMSettlementParserTest {
     void willThrowInvalidSettlementDataWithWrongAmount() {
         // Given
         String settlementsData = """
-                                    2060422#984265dd.3695125541#1566595559658
+                                    2060422#984265dd,3695125541#1566595559658
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(
@@ -75,7 +75,7 @@ class ACMSettlementParserTest {
     void willThrowInvalidSettlementDataWithWrongDataLength() {
         // Given
         String settlementsData = """
-                                    2060422#984265dd.3695125541#1566595559658#efwefwef
+                                    2060422#984265dd,3695125541#1566595559658#efwefwef
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(
@@ -89,7 +89,7 @@ class ACMSettlementParserTest {
     void willThrowInvalidSettlementDataWithNoReference() {
         // Given
         String settlementsData = """
-                                    2060422#984265.3695125541
+                                    2060422#984265,3695125541
                                  """;
         // Then
         InvalidSettlementException exception = assertThrows(

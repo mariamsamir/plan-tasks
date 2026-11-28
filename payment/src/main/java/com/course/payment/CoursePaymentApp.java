@@ -12,7 +12,7 @@ public class CoursePaymentApp {
 //        String acmSettlementData = "20260423#65.82#1162685631187";
 //        SettlementParser acmParser = new ACMFactory().createParser();
 
-        String abcSettlementData = "2026042365.82//1162685631187";
+        String abcSettlementData = "2026042365,82//1162685631187";
         SettlementParser abcParser = new ABCFactory().createParser();
 
         SettlementRepository repository = new SettlementRepositoryCollectionImp();

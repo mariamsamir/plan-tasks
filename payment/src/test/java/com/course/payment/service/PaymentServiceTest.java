@@ -49,7 +49,7 @@ class PaymentServiceTest {
     void saveInstructorSettlements() {
         // Given
         String settlementsData = """
-                                    2025022387.23//259863214863
+                                    2025022387,23//259863214863
                                     202607291458//987456632158
                                  """;
 
