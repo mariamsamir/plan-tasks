@@ -1,7 +1,9 @@
 package com.course.payment.db;
 
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -24,5 +26,16 @@ public class SettlementRepositoryCollectionImp implements SettlementRepository {
         return settlementEntityList.stream().
                 anyMatch(s -> s.getReference().equals(settlement.getReference()) &&
                                         s.getProviderId().equals(settlement.getProviderId()));
+    }
+
+    @Override
+    public List<SettlementEntity> findAll() {
+        return settlementEntityList;
+    }
+
+    @Override
+    public Optional<SettlementEntity> findByReference(String reference) {
+        return settlementEntityList.stream().filter(s -> s.getReference().equals(reference))
+                .findFirst();
     }
 }

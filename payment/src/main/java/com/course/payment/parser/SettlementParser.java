@@ -9,5 +9,6 @@ import java.util.stream.Stream;
 public interface SettlementParser {
 
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+
     Stream<Settlement> parse(String settlementsData)  throws InvalidSettlementException;
 }

@@ -24,7 +24,7 @@ public class ACMSettlementParser implements SettlementParser {
 
     private Settlement buildSettlement(String data)  throws InvalidSettlementException{
         try {
-            String[] dataList = data.split("[#+]+");
+            String[] dataList = data.trim().split("[#+]+");
             if(dataList.length != 3){
                 throw new InvalidSettlementException("Invalid settlement data, missing data");
             }
