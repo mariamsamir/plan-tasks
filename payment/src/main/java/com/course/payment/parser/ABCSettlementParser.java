@@ -7,7 +7,6 @@ import com.course.payment.exception.InvalidSettlementException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.stream.Stream;
 
 /**
@@ -18,29 +17,38 @@ import java.util.stream.Stream;
  */
 public class ABCSettlementParser implements SettlementParser {
     @Override
-    public Stream<Settlement> parse(String settlementsData)  throws InvalidSettlementException{
-        List<String> data = List.of(settlementsData.split("\\n"));
+    public Stream<Settlement> parse(Stream<String> settlementsData) throws InvalidSettlementException {
 
-        return data.stream().map(this::buildSettlement);
+
+        return settlementsData
+                .filter(s -> !s.isBlank())
+                .map(line -> buildSettlement(line.trim().split("//")));
     }
 
-    private Settlement buildSettlement(String data) throws InvalidSettlementException {
-        try {
-            String[] dataList = data.trim().split("[/+]+");
-            if(dataList.length != 2){
-                throw new InvalidSettlementException("Invalid settlement data, missing data");
-            }
+    private Settlement buildSettlement(String[] dataList) throws InvalidSettlementException {
 
-            LocalDate date =  LocalDate.parse(dataList[0].substring(0,8), formatter);
-
-            BigDecimal amount = new BigDecimal(dataList[0].substring(8).replace(",", "."));
-
-            amount = amount.setScale(2, RoundingMode.HALF_UP);
-            String reference = dataList[1];
-
-            return new Settlement(reference, date, amount);
-        } catch (Exception ex) {
-            throw new InvalidSettlementException("Invalid settlement data");
+        if (dataList.length != 2) {
+            throw new InvalidSettlementException("Invalid settlement data, required settlement pattern is dateamount//reference");
         }
+        LocalDate date;
+        BigDecimal amount;
+        String reference = dataList[1];
+
+
+        try {
+            date = LocalDate.parse(dataList[0].substring(0, 8), formatter);
+        } catch (Exception ex) {
+            throw new InvalidSettlementException("Invalid settlement date, format should be yyyyMMdd");
+        }
+        try {
+            amount = new BigDecimal(dataList[0].substring(8).replace(",", "."));
+            amount = amount.setScale(2, RoundingMode.UNNECESSARY);
+
+        } catch (Exception ex) {
+            throw new InvalidSettlementException("Invalid settlement amount");
+        }
+
+        return new Settlement(reference, date, amount);
+
     }
 }

@@ -3,6 +3,7 @@ package com.course.payment.service;
 import com.course.payment.db.SettlementRepository;
 import com.course.payment.domain.Settlement;
 import com.course.payment.exception.SettlementNotFoundException;
+import com.course.payment.parser.Provider;
 import com.course.payment.parser.SettlementParser;
 
 
@@ -27,7 +28,7 @@ public class PaymentService {
         this.repository = repository;
     }
 
-    public void saveInstructorSettlements(String settlementData, String clientId, String providerId) {
+    public void saveInstructorSettlements(Stream<String> settlementData, String clientId, Provider providerId) {
 
         Stream<Settlement> settlements = parser.parse(settlementData);
 

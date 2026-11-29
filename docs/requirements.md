@@ -6,18 +6,20 @@
 * **Tech Stack (Optional): Java
 
 ## 2. Functional Requirements
-
-### Requirement 1: [Payment Service]
-* **User Story:** As a payment provider, I want to send daily instructor settlements to save the instructor balance.
-* **Acceptance Criteria:**
-  * WHEN the provide send the settlements THEN the system SHALL parse the file according to Provider type.
+  * WHEN the provider send the settlements THEN the system SHALL parse the file according to Provider type.
   * WHEN an invalid provider is sent, THEN the system SHALL throw an error.
   * When an invalid Settlement format is sent, THEN the system SHALL throw an error
-  * The system should save the instructor's settlements
+  * The system should save the instructor's settlements with exact to the cent
+  * The system shouldn't duplicate the settlement
 
 ## 3. Non-Functional Requirements
   * The provider is able to send many settlements in one file
-  * The settlements shouldn't be duplicated 
+  * The system should be able to save large batch of data
+
+## 4. Open Questions
+  * What is the response if the amount is negative or zero?
   * Are there any limits for the settlements
-  * The daily average for sending the settlements
+  * What is The daily average for sending the settlements?
+  * Should the system keep the corrupted settlements?
+  * Should the service tops when invalid data is sent, or just ignore it?
 

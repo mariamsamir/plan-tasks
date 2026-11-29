@@ -1,5 +1,6 @@
 package com.course.payment.db;
 
+import com.course.payment.parser.Provider;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -10,12 +11,12 @@ import java.util.UUID;
 public class SettlementEntity {
     private UUID id;
     private String instructorId;
-    private String providerId;
+    private Provider providerId;
     private String reference;
     private LocalDate date;
     private BigDecimal amount;
 
-    public SettlementEntity(String instructorId, String providerId, String reference, LocalDate date, BigDecimal amount) {
+    public SettlementEntity(String instructorId, Provider providerId, String reference, LocalDate date, BigDecimal amount) {
         this.instructorId = instructorId;
         this.providerId = providerId;
         this.reference = reference;
