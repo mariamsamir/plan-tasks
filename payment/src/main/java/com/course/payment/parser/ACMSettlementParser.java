@@ -4,7 +4,6 @@ import com.course.payment.domain.Settlement;
 import com.course.payment.exception.InvalidSettlementException;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.stream.Stream;
 

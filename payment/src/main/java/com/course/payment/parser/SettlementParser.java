@@ -11,7 +11,7 @@ public interface SettlementParser {
 
     DateTimeFormatter formatter = DateTimeFormatter
             .ofPattern("uuuuMMdd")
-            .withResolverStyle(ResolverStyle.STRICT);;
+            .withResolverStyle(ResolverStyle.STRICT);
 
     Stream<Settlement> parse(Stream<String> settlementsData)  throws InvalidSettlementException;
 }
