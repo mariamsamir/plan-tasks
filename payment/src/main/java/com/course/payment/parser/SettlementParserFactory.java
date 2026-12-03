@@ -16,6 +16,5 @@ public class SettlementParserFactory {
             case ACM -> new ACMSettlementParser();
             case ABC -> new ABCSettlementParser();
         };
-
     }
 }

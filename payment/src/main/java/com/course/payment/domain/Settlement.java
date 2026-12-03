@@ -23,7 +23,7 @@ public record Settlement(String reference, LocalDate date, BigDecimal amount) {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Settlement that = (Settlement) o;
-        return date.isEqual(that.date) && reference.equals(that.reference) && amount.compareTo(that.amount) == 0;
+        return date.isEqual(that.date) && reference.equals(that.reference) && amount.equals(that.amount);
     }
 
     @Override

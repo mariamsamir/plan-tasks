@@ -5,3 +5,5 @@
 - Use the factory pattern to handle choosing the suitable parser
 
 - Adding Provider enum to simplify creating the concrete class and ease of adding new provider
+
+- Hard without the factory pattern, as if I want to add new implementer I should edit in many places but now i just add new enum value and new case for the new implementer. the code now is encapsulated from the user

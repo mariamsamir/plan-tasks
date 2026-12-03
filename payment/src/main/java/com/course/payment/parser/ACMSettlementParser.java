@@ -26,23 +26,10 @@ public class ACMSettlementParser implements SettlementParser {
         if (dataList.length != 3) {
             throw new InvalidSettlementException("Invalid settlement data, required settlement pattern is date#amount#referenece");
         }
-        LocalDate date;
-        BigDecimal amount;
         String reference = dataList[2];
 
-        try {
-
-
-            date = LocalDate.parse(dataList[0], formatter);
-        } catch (Exception ex) {
-            throw new InvalidSettlementException("Invalid settlement date, format should be yyyyMMdd");
-        }
-        try {
-            amount = new BigDecimal(dataList[1].replace(",", "."));
-            amount = amount.setScale(2, RoundingMode.UNNECESSARY);
-        } catch (Exception ex) {
-            throw new InvalidSettlementException("Invalid settlement amount");
-        }
+        LocalDate date = SettlementHelper.getSettlementDate(dataList[0], formatter);
+        BigDecimal amount = SettlementHelper.getSettlementAmount(dataList[1].replace(",", "."));
 
         return new Settlement(reference, date, amount);
     }

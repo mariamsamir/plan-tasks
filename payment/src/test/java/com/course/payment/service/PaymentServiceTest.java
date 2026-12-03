@@ -22,7 +22,6 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-@ExtendWith(MockitoExtension.class)
 class PaymentServiceTest {
 
 
@@ -36,10 +35,10 @@ class PaymentServiceTest {
         repository = new SettlementRepositoryCollectionImp();
 
         settlements = List.of(
-                new Settlement("259863214863", LocalDate.parse("2025-02-23"), BigDecimal.valueOf(87.23)),
-                new Settlement("987456632158", LocalDate.parse("2026-07-29"), BigDecimal.valueOf(1458.00).setScale(2)),
-                new Settlement("1125976648854", LocalDate.parse("2026-01-20"), BigDecimal.valueOf(563.6).setScale(2)),
-                new Settlement("1566595559658", LocalDate.parse("2026-04-22"), BigDecimal.valueOf(984265856.31))
+                new Settlement("259863214863", LocalDate.parse("2025-02-23"), new BigDecimal("87.23")),
+                new Settlement("987456632158", LocalDate.parse("2026-07-29"), new BigDecimal("1458.00")),
+                new Settlement("1125976648854", LocalDate.parse("2026-01-20"), new BigDecimal("563.60")),
+                new Settlement("1566595559658", LocalDate.parse("2026-04-22"), new BigDecimal("984265856.31"))
         );
     }
 
@@ -58,7 +57,7 @@ class PaymentServiceTest {
         assertEquals(4, entities.size());
 
         entities.forEach(settlement -> {
-           var expected = settlements.stream().filter(s ->s.reference().equals(settlement.getReference())).findFirst().get();
+            var expected = settlements.stream().filter(s -> s.reference().equals(settlement.getReference())).findFirst().get();
             assertEquals(expected.date(), settlement.getDate());
             assertEquals(expected.amount(), settlement.getAmount());
             assertEquals(expected.reference(), settlement.getReference());

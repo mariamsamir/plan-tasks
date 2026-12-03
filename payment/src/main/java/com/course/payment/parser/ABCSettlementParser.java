@@ -30,23 +30,11 @@ public class ABCSettlementParser implements SettlementParser {
         if (dataList.length != 2) {
             throw new InvalidSettlementException("Invalid settlement data, required settlement pattern is dateamount//reference");
         }
-        LocalDate date;
-        BigDecimal amount;
+
         String reference = dataList[1];
 
-
-        try {
-            date = LocalDate.parse(dataList[0].substring(0, 8), formatter);
-        } catch (Exception ex) {
-            throw new InvalidSettlementException("Invalid settlement date, format should be yyyyMMdd");
-        }
-        try {
-            amount = new BigDecimal(dataList[0].substring(8).replace(",", "."));
-            amount = amount.setScale(2, RoundingMode.UNNECESSARY);
-
-        } catch (Exception ex) {
-            throw new InvalidSettlementException("Invalid settlement amount");
-        }
+        LocalDate date = SettlementHelper.getSettlementDate(dataList[0].substring(0, 8), formatter);
+        BigDecimal amount = SettlementHelper.getSettlementAmount(dataList[0].substring(8).replace(",", "."));
 
         return new Settlement(reference, date, amount);
 
