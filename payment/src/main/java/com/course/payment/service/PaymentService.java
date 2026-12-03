@@ -2,13 +2,11 @@ package com.course.payment.service;
 
 import com.course.payment.db.SettlementRepository;
 import com.course.payment.domain.Settlement;
-import com.course.payment.exception.SettlementNotFoundException;
+import com.course.payment.exception.InvalidProviderException;
 import com.course.payment.parser.Provider;
 import com.course.payment.parser.SettlementParser;
+import com.course.payment.parser.SettlementParserFactory;
 
-
-import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -22,33 +20,27 @@ public class PaymentService {
 
     private final SettlementParser parser;
     private final SettlementRepository repository;
+    private final Provider provider;
 
-    public PaymentService(SettlementParser parser, SettlementRepository repository) {
-        this.parser = parser;
+    public PaymentService(Provider provider, SettlementRepository repository) throws InvalidProviderException {
+        if(provider == null){
+            throw new InvalidProviderException("Provider cannot be null");
+        }
+        this.provider = provider;
+        this.parser = SettlementParserFactory.createParser(provider.name());
         this.repository = repository;
     }
 
-    public void saveInstructorSettlements(Stream<String> settlementData, String clientId, Provider providerId) {
+    public void saveInstructorSettlements(Stream<String> settlementData, String clientId) {
 
         Stream<Settlement> settlements = parser.parse(settlementData);
 
         settlements
                 .map(settlement -> settlement.toEntity(
                         clientId,
-                        providerId
+                        provider
                 ))
                 .forEach(repository::save);
     }
 
-    public List<Settlement> findAll() {
-        return repository.findAll().stream().map(entity ->
-                new Settlement(entity.getReference(), entity.getDate(),entity.getAmount())).collect(Collectors.toList());
-    }
-
-    public Settlement findByReference(String reference) throws SettlementNotFoundException {
-        return repository.findByReference(reference)
-                .map(entity ->
-                        new Settlement(entity.getReference(), entity.getDate(),entity.getAmount()))
-                .orElseThrow( () -> new SettlementNotFoundException("Settlement is not found by reference: " + reference));
-    }
 }

@@ -2,8 +2,6 @@
 
 - Create Settlement Parser Interface, and implementer for each provider
 
-- Use the abstract factory pattern to handle choosing the suitable parser
+- Use the factory pattern to handle choosing the suitable parser
 
-- If I don’t use the abstract factory patten, I have to add code to handle object creation using if else condition to check the provider type.
-
-- When adding new provider I have to edit the method to check for the new one and this violates OPEN-CLOSED principle.
+- Adding Provider enum to simplify creating the concrete class and ease of adding new provider

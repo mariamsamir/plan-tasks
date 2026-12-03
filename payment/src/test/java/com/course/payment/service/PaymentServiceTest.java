@@ -4,110 +4,93 @@ import com.course.payment.db.SettlementEntity;
 import com.course.payment.db.SettlementRepository;
 import com.course.payment.db.SettlementRepositoryCollectionImp;
 import com.course.payment.domain.Settlement;
-import com.course.payment.exception.SettlementNotFoundException;
-import com.course.payment.parser.SettlementParser;
+import com.course.payment.exception.InvalidProviderException;
+import com.course.payment.parser.Provider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import static org.mockito.Mockito.when;
 
 
 @ExtendWith(MockitoExtension.class)
 class PaymentServiceTest {
 
 
-    @Mock
-    private SettlementParser settlementParser;
-
-    private PaymentService service;
-
     private List<Settlement> settlements;
 
     private SettlementRepository repository;
+
     @BeforeEach
     void setUp() {
 
         repository = new SettlementRepositoryCollectionImp();
-        service = new PaymentService(settlementParser, repository);
-        settlements = new ArrayList<>(List.of(
+
+        settlements = List.of(
                 new Settlement("259863214863", LocalDate.parse("2025-02-23"), BigDecimal.valueOf(87.23)),
-                new Settlement("987456632158", LocalDate.parse("2026-07-29"), BigDecimal.valueOf(1458.00))
-                ));
+                new Settlement("987456632158", LocalDate.parse("2026-07-29"), BigDecimal.valueOf(1458.00).setScale(2)),
+                new Settlement("1125976648854", LocalDate.parse("2026-01-20"), BigDecimal.valueOf(563.6).setScale(2)),
+                new Settlement("1566595559658", LocalDate.parse("2026-04-22"), BigDecimal.valueOf(984265856.31))
+        );
     }
 
-    @Test
-    void saveInstructorSettlements() {
+    @ParameterizedTest
+    @MethodSource("createTestData")
+    void saveInstructorSettlements(Provider provider, Stream<String> data) throws InvalidProviderException {
         // Given
-        String settlementsData = """
-                                    2025022387,23//259863214863
-                                    202607291458//987456632158
-                                 """;
-
-        // When
-        when(settlementParser.parse(settlementsData)).thenReturn(settlements.stream());
+        PaymentService service = new PaymentService(provider, repository);
 
         // Then
-        service.saveInstructorSettlements(settlementsData, "Client-123", "ABC");
+        service.saveInstructorSettlements(data, "Client-123");
 
         List<SettlementEntity> entities = repository.findAll();
 
         assertNotNull(entities);
-        assertEquals(2, entities.size());
-        assertEquals(settlements.getFirst().reference(), entities.getFirst().getReference());
-        assertEquals(settlements.getFirst().date(), entities.getFirst().getDate());
-        assertEquals(settlements.getFirst().amount(), entities.getFirst().getAmount());
+        assertEquals(4, entities.size());
 
-    }
-
-    @Test
-    void findAll() {
-        // Given
-        createTestData().forEach(repository::save);
-        // When
-        List<Settlement>  result = service.findAll();
-        // Then
-        assertNotNull(result);
-        assertEquals(2, result.size());
-        settlements.forEach(settlement -> {
-            assertTrue(result.contains(settlement));
+        entities.forEach(settlement -> {
+           var expected = settlements.stream().filter(s ->s.reference().equals(settlement.getReference())).findFirst().get();
+            assertEquals(expected.date(), settlement.getDate());
+            assertEquals(expected.amount(), settlement.getAmount());
+            assertEquals(expected.reference(), settlement.getReference());
+            assertEquals(provider, settlement.getProviderId());
+            assertEquals("Client-123", settlement.getInstructorId());
         });
+
     }
+
 
     @Test
-    void findByReference() {
-        // Given
-        createTestData().forEach(repository::save);
-        // When
-        Settlement result = service.findByReference("259863214863");
-        // Then
-        assertNotNull(result);
-        assertEquals(settlements.getFirst().reference(), result.reference());
-        assertEquals(settlements.getFirst().date(), result.date());
-        assertEquals(settlements.getFirst().amount(), result.amount());
+    void throwInvalidProviderException() {
+        assertThrows(
+                InvalidProviderException.class,
+                () -> new PaymentService(null, repository)
+        );
     }
 
-    @Test
-    void ThrowExceptionWhenFindByWrongReference() {
-        // Given
-        createTestData().forEach(repository::save);
-        // Then
-       assertThrows(SettlementNotFoundException.class, () -> service.findByReference("259863863"));
+    private static Stream<Arguments> createTestData() {
+        return Stream.of(
+                Arguments.of(Provider.ACM, Stream.of(
+                        "20250223#87,23#259863214863",
+                        "20260729#1458#987456632158",
+                        "20260120#563,6#1125976648854",
+                        "20260422#984265856,31#1566595559658")),
+                Arguments.of(Provider.ABC, Stream.of(
+                        "2025022387,23//259863214863",
+                        "202607291458//987456632158",
+                        "20260120563,6//1125976648854",
+                        "20260422984265856,31//1566595559658"))
+        );
     }
 
-    private List<SettlementEntity> createTestData() {
-        return new ArrayList<>(List.of(
-                new SettlementEntity("Client-123","ABC","259863214863", LocalDate.parse("2025-02-23"), BigDecimal.valueOf(87.23)),
-                new SettlementEntity("Client-456", "ACM","987456632158", LocalDate.parse("2026-07-29"), BigDecimal.valueOf(1458.00))
-        ));
-    }
+
 }
