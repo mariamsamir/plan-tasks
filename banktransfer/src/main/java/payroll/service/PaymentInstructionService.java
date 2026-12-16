@@ -33,9 +33,6 @@ public class PaymentInstructionService {
             return XmlRenderer.render(paymentInstruction);
         })
         .flatMap(Optional::stream)
-        .forEach(instruction -> {
-            System.out.println("Send instruction to bank: " + instruction);
-            bankTransferService.sendPaymentInstructions(instruction);
-        });
+        .forEach(bankTransferService::sendPaymentInstructions);
     }
 }

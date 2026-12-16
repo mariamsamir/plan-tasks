@@ -11,11 +11,10 @@ public class BankTransferApplication {
         var startTime = LocalDateTime.now();
         System.out.println("Starting Bank Transfer Application..." + startTime);
         PaymentInstructionService paymentInstructionService = new PaymentInstructionService(
-                new EmployeePaymentRepositoryCollectionImpl());
+                new EmployeePaymentRepositoryFileImpl());
         paymentInstructionService.sendPaymentInstructions();
         var endTime = LocalDateTime.now();
         System.out.println("Finished Bank Transfer Application..." + endTime);
         System.out.println("Total time taken: " + java.time.Duration.between(startTime, endTime).toMillis() + " milliseconds");
-
     }
 }

@@ -39,19 +39,19 @@ public class PaymentInstruction {
         return new PaymentInstructionBuilder();
     }
 
-    protected List<String> getNotes() {
+    public List<String> getNotes() {
         return notes;
     }
 
-    protected String getPaymentType() {
+    public String getPaymentType() {
         return paymentType;
     }
 
-    protected String getChargeDetails() {
+    public String getChargeDetails() {
         return chargeDetails;
     }
 
-    protected TransferInfo getTransferInfo() {
+    public TransferInfo getTransferInfo() {
         return transferInfo;
     }
 
