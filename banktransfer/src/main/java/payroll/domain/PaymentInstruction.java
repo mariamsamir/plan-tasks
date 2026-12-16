@@ -1,33 +1,42 @@
 package payroll.domain;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlElementWrapper;
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement(name = "PaymentInstruction")
+@XmlAccessorType(XmlAccessType.FIELD)
 public class PaymentInstruction {
 
+    @XmlElementWrapper(name = "Notes")
+    @XmlElement(name = "Note")
     private List<String> notes;
+
+    @XmlElement(name = "PaymentType")
     private String paymentType;
+
+    @XmlElement(name = "ChargeDetails")
     private String chargeDetails;
+
+    @XmlElement(name = "TransferInfo")
     private TransferInfo transferInfo;
 
-    PaymentInstruction(List<String> notes, String paymentType, String chargeDetails, TransferInfo transferInfo) {
+    public PaymentInstruction() {
+    }
+
+    public PaymentInstruction(List<String> notes, String paymentType, String chargeDetails, TransferInfo transferInfo) {
         this.notes = notes;
         this.paymentType = paymentType;
         this.chargeDetails = chargeDetails;
         this.transferInfo = transferInfo;
     }
 
-    public PaymentInstructionBuilder builder() {
+    public static PaymentInstructionBuilder builder() {
         return new PaymentInstructionBuilder();
-    }
-
-
-    public class TransferInfo {
-        private String reference;
-        private LocalDate date;
-        private BigDecimal amount;
-        private String currency;
     }
 
     public List<String> getNotes() {
@@ -45,4 +54,21 @@ public class PaymentInstruction {
     public TransferInfo getTransferInfo() {
         return transferInfo;
     }
+
+    public void setNotes(List<String> notes) {
+        this.notes = notes;
+    }
+
+    public void setPaymentType(String paymentType) {
+        this.paymentType = paymentType;
+    }
+
+    public void setChargeDetails(String chargeDetails) {
+        this.chargeDetails = chargeDetails;
+    }
+
+    public void setTransferInfo(TransferInfo transferInfo) {
+        this.transferInfo = transferInfo;
+    }
+
 }

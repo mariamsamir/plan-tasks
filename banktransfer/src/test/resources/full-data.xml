@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PaymentInstruction>
+    <Notes>
+        <Note>Payment for February</Note>
+        <Note>Bonus for January</Note>
+    </Notes>
+    <PaymentType>Salary</PaymentType>
+    <ChargeDetails>Bank Transfer</ChargeDetails>
+    <TransferInfo>
+        <Reference>REF123457</Reference>
+        <Date>2026-12-01 22:33:27+02</Date>
+        <Amount>500.00</Amount>
+        <Currency>USD</Currency>
+    </TransferInfo>
+</PaymentInstruction>
