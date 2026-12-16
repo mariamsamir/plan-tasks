@@ -37,10 +37,10 @@ public class PaymentInstructionBuilder {
     }
 
     public PaymentInstructionBuilder transferInfo(String reference, OffsetDateTime date, BigDecimal amount, String currency) throws InvalidTransferDataException {
-        if(reference == null || reference.isEmpty()) throw new InvalidTransferDataException("Reference cannot be null or empty");
+        if(reference == null || reference.isBlank()) throw new InvalidTransferDataException("Reference cannot be null or empty");
         if(date == null) throw new InvalidTransferDataException("Date cannot be null");
         if(amount == null || amount.compareTo(BigDecimal.ZERO) <= 0 || amount.scale() > 2) throw new InvalidTransferDataException("Amount cannot be null or zero or negative or have more than 2 decimal places");
-        if(currency == null || currency.isEmpty()) throw new InvalidTransferDataException("Currency cannot be null or empty");
+        if(currency == null || currency.isBlank()) throw new InvalidTransferDataException("Currency cannot be null or empty");
         this.transferInfo = new TransferInfo(reference, dateFormatter.format(date), amount, currency);
         return this;
     }

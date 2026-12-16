@@ -1,3 +1,7 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
@@ -8,6 +12,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import payroll.domain.PaymentInstruction;
+import payroll.exception.InvalidTransferDataException;
+import payroll.exception.XMLRenderException;
 
 public class XmlRendererTest {
 
@@ -26,8 +32,8 @@ public class XmlRendererTest {
         var renderedXml = payroll.renderer.XmlRenderer.render(instruction);
         // Then
         var expectedXml = readFile("/full-data.xml");
-        assert renderedXml.isPresent();
-        assert renderedXml.get().trim().equals(expectedXml.trim());
+        assertTrue(renderedXml.isPresent());
+        assertEquals(renderedXml.get().trim(), expectedXml.trim());
     }
 
     @Test
@@ -45,8 +51,8 @@ public class XmlRendererTest {
         var renderedXml = payroll.renderer.XmlRenderer.render(instruction);
         // Then
         var expectedXml = readFile("/no-payment.xml");
-        assert renderedXml.isPresent();
-        assert renderedXml.get().trim().equals(expectedXml.trim());
+        assertTrue(renderedXml.isPresent());
+        assertEquals(renderedXml.get().trim(), expectedXml.trim());
     }
 
     @Test
@@ -64,8 +70,8 @@ public class XmlRendererTest {
         var renderedXml = payroll.renderer.XmlRenderer.render(instruction);
         // Then
         var expectedXml = readFile("/no-charge-details.xml");
-        assert renderedXml.isPresent();
-        assert renderedXml.get().trim().equals(expectedXml.trim());
+        assertTrue(renderedXml.isPresent());
+        assertEquals(renderedXml.get().trim(), expectedXml.trim());
     }
 
     @Test
@@ -83,8 +89,8 @@ public class XmlRendererTest {
         var renderedXml = payroll.renderer.XmlRenderer.render(instruction);
         // Then
         var expectedXml = readFile("/no-notes.xml");
-        assert renderedXml.isPresent();
-        assert renderedXml.get().trim().equals(expectedXml.trim());
+        assertTrue(renderedXml.isPresent());
+        assertEquals(renderedXml.get().trim(), expectedXml.trim());
     }
 
     @Test
@@ -102,17 +108,19 @@ public class XmlRendererTest {
         var renderedXml = payroll.renderer.XmlRenderer.render(instruction);
         // Then
         var expectedXml = readFile("/no-notes.xml");
-        assert renderedXml.isPresent();
-        assert renderedXml.get().trim().equals(expectedXml.trim());
+        assertTrue(renderedXml.isPresent());
+        assertEquals(renderedXml.get().trim(), expectedXml.trim());
     }
     @Test
-    void testRenderWithNullObject() {
-        
+    void testRenderWithNullObject() {        
         // When
-        var renderedXml = payroll.renderer.XmlRenderer.render(null);
+        XMLRenderException thrown = assertThrows(XMLRenderException.class, () -> {
+            payroll.renderer.XmlRenderer.render(null);
+        });
         // Then
-        assert renderedXml.isEmpty();
+        assertEquals("Error rendering XML", thrown.getMessage());
     }
+
     private String readFile(String filePath) {
         try (var inputStream = getClass().getResourceAsStream(filePath)) {
             if (inputStream == null) {

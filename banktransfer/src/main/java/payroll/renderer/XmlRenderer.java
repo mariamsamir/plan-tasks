@@ -7,10 +7,11 @@ import java.util.Optional;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.Marshaller;
 import payroll.domain.PaymentInstruction;
+import payroll.exception.XMLRenderException;
 
 public class XmlRenderer {
 
-    public static Optional<String> render(PaymentInstruction instruction) {
+    public static Optional<String> render(PaymentInstruction instruction) throws XMLRenderException {
         try {
             JAXBContext context = JAXBContext.newInstance(PaymentInstruction.class);
             Marshaller mar = context.createMarshaller();
@@ -20,7 +21,7 @@ public class XmlRenderer {
             return Optional.of(os.toString());
         } catch (Exception e) {
             System.out.println("Error rendering XML: " + e.getMessage());
-            return Optional.empty();
+            throw new XMLRenderException("Error rendering XML", e);
         }
 
     }
