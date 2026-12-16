@@ -2,6 +2,7 @@ package payroll;
 
 import java.time.LocalDateTime;
 
+import payroll.repository.EmployeePaymentRepositoryCollectionImpl;
 import payroll.repository.EmployeePaymentRepositoryFileImpl;
 import payroll.service.PaymentInstructionService;
 
@@ -10,7 +11,7 @@ public class BankTransferApplication {
         var startTime = LocalDateTime.now();
         System.out.println("Starting Bank Transfer Application..." + startTime);
         PaymentInstructionService paymentInstructionService = new PaymentInstructionService(
-                new EmployeePaymentRepositoryFileImpl());
+                new EmployeePaymentRepositoryCollectionImpl());
         paymentInstructionService.sendPaymentInstructions();
         var endTime = LocalDateTime.now();
         System.out.println("Finished Bank Transfer Application..." + endTime);

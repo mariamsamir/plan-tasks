@@ -25,10 +25,10 @@ public class PaymentInstruction {
     @XmlElement(name = "TransferInfo")
     private TransferInfo transferInfo;
 
-    public PaymentInstruction() {
+    protected PaymentInstruction() {
     }
 
-    public PaymentInstruction(List<String> notes, String paymentType, String chargeDetails, TransferInfo transferInfo) {
+    protected PaymentInstruction(List<String> notes, String paymentType, String chargeDetails, TransferInfo transferInfo) {
         this.notes = notes;
         this.paymentType = paymentType;
         this.chargeDetails = chargeDetails;
@@ -39,35 +39,35 @@ public class PaymentInstruction {
         return new PaymentInstructionBuilder();
     }
 
-    public List<String> getNotes() {
+    protected List<String> getNotes() {
         return notes;
     }
 
-    public String getPaymentType() {
+    protected String getPaymentType() {
         return paymentType;
     }
 
-    public String getChargeDetails() {
+    protected String getChargeDetails() {
         return chargeDetails;
     }
 
-    public TransferInfo getTransferInfo() {
+    protected TransferInfo getTransferInfo() {
         return transferInfo;
     }
 
-    public void setNotes(List<String> notes) {
+    protected void setNotes(List<String> notes) {
         this.notes = notes;
     }
 
-    public void setPaymentType(String paymentType) {
+    protected void setPaymentType(String paymentType) {
         this.paymentType = paymentType;
     }
 
-    public void setChargeDetails(String chargeDetails) {
+    protected void setChargeDetails(String chargeDetails) {
         this.chargeDetails = chargeDetails;
     }
 
-    public void setTransferInfo(TransferInfo transferInfo) {
+    protected void setTransferInfo(TransferInfo transferInfo) {
         this.transferInfo = transferInfo;
     }
 
